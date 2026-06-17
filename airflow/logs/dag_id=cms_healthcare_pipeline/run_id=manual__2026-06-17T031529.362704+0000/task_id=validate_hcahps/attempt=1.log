@@ -1,0 +1,18 @@
+[2026-06-17T03:28:09.009+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_hcahps manual__2026-06-17T03:15:29.362704+00:00 [queued]>
+[2026-06-17T03:28:09.015+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_hcahps manual__2026-06-17T03:15:29.362704+00:00 [queued]>
+[2026-06-17T03:28:09.015+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-06-17T03:28:09.025+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): validate_hcahps> on 2026-06-17 03:15:29.362704+00:00
+[2026-06-17T03:28:09.030+0000] {standard_task_runner.py:60} INFO - Started process 635 to run task
+[2026-06-17T03:28:09.033+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'validate_hcahps', 'manual__2026-06-17T03:15:29.362704+00:00', '--job-id', '131', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmpwq9bv6oh']
+[2026-06-17T03:28:09.035+0000] {standard_task_runner.py:88} INFO - Job 131: Subtask validate_hcahps
+[2026-06-17T03:28:09.081+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.validate_hcahps manual__2026-06-17T03:15:29.362704+00:00 [running]> on host a73449f813f0
+[2026-06-17T03:28:09.274+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='validate_hcahps' AIRFLOW_CTX_EXECUTION_DATE='2026-06-17T03:15:29.362704+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-17T03:15:29.362704+00:00'
+[2026-06-17T03:28:09.275+0000] {cms_ingestion_dag.py:121} INFO - Validating: Patient Survey (HCAHPS)
+[2026-06-17T03:28:10.448+0000] {logging_mixin.py:188} WARNING - /opt/***/dags/cms_ingestion_dag.py:126 DtypeWarning: Columns (12,14,17,19) have mixed types. Specify dtype option on import or set low_memory=False.
+[2026-06-17T03:28:10.605+0000] {cms_ingestion_dag.py:140} INFO -   Rows: 325,856
+[2026-06-17T03:28:10.605+0000] {cms_ingestion_dag.py:146} INFO -   Required columns: ✅
+[2026-06-17T03:28:10.610+0000] {cms_ingestion_dag.py:153} INFO -   Validation passed ✅
+[2026-06-17T03:28:10.621+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-06-17T03:28:10.630+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=cms_healthcare_pipeline, task_id=validate_hcahps, execution_date=20260617T031529, start_date=20260617T032809, end_date=20260617T032810
+[2026-06-17T03:28:10.650+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-06-17T03:28:10.670+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_hospitals
+    description: Master hospital dimension table.
+    columns:
+      - name: facility_id
+        tests:
+          - unique
+          - not_null
+      - name: state
+        tests:
+          - not_null
+      - name: ownership_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Government', 'Non-profit', 'For-profit', 'Other']
+
+  - name: fct_readmissions
+    description: Readmission facts with risk scores.
+    columns:
+      - name: facility_id
+        tests:
+          - unique
+          - not_null
+      - name: avg_readmission_rate
+        tests:
+          - not_null
+      - name: risk_tier
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['High risk', 'Moderate risk', 'Low risk', 'Excellent']
+
+  - name: fct_patient_satisfaction
+    description: HCAHPS patient satisfaction scores.
+    columns:
+      - name: facility_id
+        tests:
+          - unique
+          - not_null
+      - name: satisfaction_tier
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Excellent', 'Good', 'Fair', 'Poor']

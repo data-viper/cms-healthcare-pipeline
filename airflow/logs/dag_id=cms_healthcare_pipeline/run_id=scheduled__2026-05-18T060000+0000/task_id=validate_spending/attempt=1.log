@@ -1,0 +1,26 @@
+[2026-05-27T05:37:47.079+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_spending scheduled__2026-05-18T06:00:00+00:00 [queued]>
+[2026-05-27T05:37:47.083+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_spending scheduled__2026-05-18T06:00:00+00:00 [queued]>
+[2026-05-27T05:37:47.084+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-05-27T05:37:47.091+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): validate_spending> on 2026-05-18 06:00:00+00:00
+[2026-05-27T05:37:47.096+0000] {standard_task_runner.py:60} INFO - Started process 352 to run task
+[2026-05-27T05:37:47.098+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'validate_spending', 'scheduled__2026-05-18T06:00:00+00:00', '--job-id', '18', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmp9yrvz31j']
+[2026-05-27T05:37:47.100+0000] {standard_task_runner.py:88} INFO - Job 18: Subtask validate_spending
+[2026-05-27T05:37:47.143+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.validate_spending scheduled__2026-05-18T06:00:00+00:00 [running]> on host d12e61fde2a8
+[2026-05-27T05:37:47.322+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='validate_spending' AIRFLOW_CTX_EXECUTION_DATE='2026-05-18T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-05-18T06:00:00+00:00'
+[2026-05-27T05:37:47.323+0000] {cms_ingestion_dag.py:121} INFO - Validating: Medicare Hospital Spending Per Patient
+[2026-05-27T05:37:47.459+0000] {cms_ingestion_dag.py:131} INFO -   Rows: 63,646
+[2026-05-27T05:37:47.463+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/cms_ingestion_dag.py", line 136, in validate_dataset
+    raise ValueError(f"Missing required columns in {dataset_key}: {missing_cols}")
+ValueError: Missing required columns in spending: ['Facility ID']
+[2026-05-27T05:37:47.473+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=cms_healthcare_pipeline, task_id=validate_spending, execution_date=20260518T060000, start_date=20260527T053747, end_date=20260527T053747
+[2026-05-27T05:37:47.480+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 18 for task validate_spending (Missing required columns in spending: ['Facility ID']; 352)
+[2026-05-27T05:37:47.512+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-27T05:37:47.529+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

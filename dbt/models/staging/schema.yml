@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_hospitals
+    description: Cleaned hospital general information.
+    columns:
+      - name: facility_id
+        tests:
+          - unique
+          - not_null
+      - name: state
+        tests:
+          - not_null
+
+  - name: stg_readmissions
+    description: 30-day readmission measures.
+    columns:
+      - name: facility_id
+        tests:
+          - not_null
+      - name: measure_id
+        tests:
+          - not_null
+
+  - name: stg_hcahps
+    description: Patient satisfaction survey scores.
+    columns:
+      - name: facility_id
+        tests:
+          - not_null
+
+  - name: stg_timely_care
+    description: Timely and effective care measures.
+    columns:
+      - name: facility_id
+        tests:
+          - not_null
+
+  - name: stg_spending
+    description: Medicare spending per patient.
+    columns:
+      - name: facility_id
+        tests:
+          - not_null

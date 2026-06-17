@@ -1,0 +1,85 @@
+[2026-05-28T06:21:43.805+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.dbt_run manual__2026-05-27T05:34:31.776209+00:00 [queued]>
+[2026-05-28T06:21:43.810+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.dbt_run manual__2026-05-27T05:34:31.776209+00:00 [queued]>
+[2026-05-28T06:21:43.810+0000] {taskinstance.py:2170} INFO - Starting attempt 21 of 21
+[2026-05-28T06:21:43.819+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): dbt_run> on 2026-05-27 05:34:31.776209+00:00
+[2026-05-28T06:21:43.824+0000] {standard_task_runner.py:60} INFO - Started process 1381 to run task
+[2026-05-28T06:21:43.827+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'dbt_run', 'manual__2026-05-27T05:34:31.776209+00:00', '--job-id', '86', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmpq3hw1li6']
+[2026-05-28T06:21:43.829+0000] {standard_task_runner.py:88} INFO - Job 86: Subtask dbt_run
+[2026-05-28T06:21:43.878+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.dbt_run manual__2026-05-27T05:34:31.776209+00:00 [running]> on host a73449f813f0
+[2026-05-28T06:21:44.071+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='dbt_run' AIRFLOW_CTX_EXECUTION_DATE='2026-05-27T05:34:31.776209+00:00' AIRFLOW_CTX_TRY_NUMBER='21' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-27T05:34:31.776209+00:00'
+[2026-05-28T06:21:44.071+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-05-28T06:21:44.073+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt && dbt run --profiles-dir . --project-dir . && dbt test --profiles-dir . --project-dir .']
+[2026-05-28T06:21:44.083+0000] {subprocess.py:86} INFO - Output:
+[2026-05-28T06:21:45.060+0000] {subprocess.py:93} INFO - [0m06:21:45  Running with dbt=1.8.7
+[2026-05-28T06:21:45.242+0000] {subprocess.py:93} INFO - [0m06:21:45  Registered adapter: postgres=1.8.2
+[2026-05-28T06:21:45.669+0000] {subprocess.py:93} INFO - [0m06:21:45  Found 9 models, 37 data tests, 423 macros
+[2026-05-28T06:21:45.671+0000] {subprocess.py:93} INFO - [0m06:21:45
+[2026-05-28T06:21:45.790+0000] {subprocess.py:93} INFO - [0m06:21:45  Concurrency: 4 threads (target='dev')
+[2026-05-28T06:21:45.791+0000] {subprocess.py:93} INFO - [0m06:21:45
+[2026-05-28T06:21:45.798+0000] {subprocess.py:93} INFO - [0m06:21:45  1 of 9 START sql view model public_staging.stg_hcahps .......................... [RUN]
+[2026-05-28T06:21:45.799+0000] {subprocess.py:93} INFO - [0m06:21:45  2 of 9 START sql view model public_staging.stg_hospitals ....................... [RUN]
+[2026-05-28T06:21:45.799+0000] {subprocess.py:93} INFO - [0m06:21:45  3 of 9 START sql view model public_staging.stg_readmissions .................... [RUN]
+[2026-05-28T06:21:45.800+0000] {subprocess.py:93} INFO - [0m06:21:45  4 of 9 START sql view model public_staging.stg_spending ........................ [RUN]
+[2026-05-28T06:21:45.939+0000] {subprocess.py:93} INFO - [0m06:21:45  1 of 9 ERROR creating sql view model public_staging.stg_hcahps ................. [[31mERROR[0m in 0.14s]
+[2026-05-28T06:21:45.940+0000] {subprocess.py:93} INFO - [0m06:21:45  2 of 9 ERROR creating sql view model public_staging.stg_hospitals .............. [[31mERROR[0m in 0.14s]
+[2026-05-28T06:21:45.940+0000] {subprocess.py:93} INFO - [0m06:21:45  4 of 9 ERROR creating sql view model public_staging.stg_spending ............... [[31mERROR[0m in 0.14s]
+[2026-05-28T06:21:45.941+0000] {subprocess.py:93} INFO - [0m06:21:45  3 of 9 ERROR creating sql view model public_staging.stg_readmissions ........... [[31mERROR[0m in 0.14s]
+[2026-05-28T06:21:45.947+0000] {subprocess.py:93} INFO - [0m06:21:45  5 of 9 START sql view model public_staging.stg_timely_care ..................... [RUN]
+[2026-05-28T06:21:45.947+0000] {subprocess.py:93} INFO - [0m06:21:45  6 of 9 SKIP relation public_intermediate.fct_patient_satisfaction .............. [[33mSKIP[0m]
+[2026-05-28T06:21:45.948+0000] {subprocess.py:93} INFO - [0m06:21:45  7 of 9 SKIP relation public_intermediate.dim_hospitals ......................... [[33mSKIP[0m]
+[2026-05-28T06:21:45.948+0000] {subprocess.py:93} INFO - [0m06:21:45  8 of 9 SKIP relation public_intermediate.fct_readmissions ...................... [[33mSKIP[0m]
+[2026-05-28T06:21:45.955+0000] {subprocess.py:93} INFO - [0m06:21:45  9 of 9 SKIP relation public_marts.mart_hospital_scorecard ...................... [[33mSKIP[0m]
+[2026-05-28T06:21:45.982+0000] {subprocess.py:93} INFO - [0m06:21:45  5 of 9 ERROR creating sql view model public_staging.stg_timely_care ............ [[31mERROR[0m in 0.03s]
+[2026-05-28T06:21:45.995+0000] {subprocess.py:93} INFO - [0m06:21:45
+[2026-05-28T06:21:45.995+0000] {subprocess.py:93} INFO - [0m06:21:45  Finished running 5 view models, 4 table models in 0 hours 0 minutes and 0.32 seconds (0.32s).
+[2026-05-28T06:21:46.041+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.042+0000] {subprocess.py:93} INFO - [0m06:21:46  [31mCompleted with 5 errors and 0 warnings:[0m
+[2026-05-28T06:21:46.042+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.043+0000] {subprocess.py:93} INFO - [0m06:21:46    Database Error in model stg_hcahps (models/staging/stg_hcahps.sql)
+[2026-05-28T06:21:46.043+0000] {subprocess.py:93} INFO -   function read_csv_auto(unknown) does not exist
+[2026-05-28T06:21:46.043+0000] {subprocess.py:93} INFO -   LINE 8:     select * from read_csv_auto('/opt/***/data/raw/hcahp...
+[2026-05-28T06:21:46.044+0000] {subprocess.py:93} INFO -                             ^
+[2026-05-28T06:21:46.044+0000] {subprocess.py:93} INFO -   HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[2026-05-28T06:21:46.044+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_hcahps.sql
+[2026-05-28T06:21:46.045+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.045+0000] {subprocess.py:93} INFO - [0m06:21:46    Database Error in model stg_hospitals (models/staging/stg_hospitals.sql)
+[2026-05-28T06:21:46.045+0000] {subprocess.py:93} INFO -   function read_csv_auto(unknown) does not exist
+[2026-05-28T06:21:46.045+0000] {subprocess.py:93} INFO -   LINE 8:     select * from read_csv_auto('/opt/***/data/raw/hospi...
+[2026-05-28T06:21:46.046+0000] {subprocess.py:93} INFO -                             ^
+[2026-05-28T06:21:46.046+0000] {subprocess.py:93} INFO -   HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[2026-05-28T06:21:46.046+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_hospitals.sql
+[2026-05-28T06:21:46.046+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.047+0000] {subprocess.py:93} INFO - [0m06:21:46    Database Error in model stg_spending (models/staging/stg_spending.sql)
+[2026-05-28T06:21:46.047+0000] {subprocess.py:93} INFO -   function read_csv_auto(unknown) does not exist
+[2026-05-28T06:21:46.047+0000] {subprocess.py:93} INFO -   LINE 8:     select * from read_csv_auto('/opt/***/data/raw/spend...
+[2026-05-28T06:21:46.047+0000] {subprocess.py:93} INFO -                             ^
+[2026-05-28T06:21:46.048+0000] {subprocess.py:93} INFO -   HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[2026-05-28T06:21:46.048+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_spending.sql
+[2026-05-28T06:21:46.048+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.049+0000] {subprocess.py:93} INFO - [0m06:21:46    Database Error in model stg_readmissions (models/staging/stg_readmissions.sql)
+[2026-05-28T06:21:46.049+0000] {subprocess.py:93} INFO -   function read_csv_auto(unknown) does not exist
+[2026-05-28T06:21:46.049+0000] {subprocess.py:93} INFO -   LINE 8:     select * from read_csv_auto('/opt/***/data/raw/readm...
+[2026-05-28T06:21:46.049+0000] {subprocess.py:93} INFO -                             ^
+[2026-05-28T06:21:46.050+0000] {subprocess.py:93} INFO -   HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[2026-05-28T06:21:46.050+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_readmissions.sql
+[2026-05-28T06:21:46.050+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.050+0000] {subprocess.py:93} INFO - [0m06:21:46    Database Error in model stg_timely_care (models/staging/stg_timely_care.sql)
+[2026-05-28T06:21:46.051+0000] {subprocess.py:93} INFO -   function read_csv_auto(unknown) does not exist
+[2026-05-28T06:21:46.051+0000] {subprocess.py:93} INFO -   LINE 8:     select * from read_csv_auto('/opt/***/data/raw/timel...
+[2026-05-28T06:21:46.051+0000] {subprocess.py:93} INFO -                             ^
+[2026-05-28T06:21:46.051+0000] {subprocess.py:93} INFO -   HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+[2026-05-28T06:21:46.052+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_timely_care.sql
+[2026-05-28T06:21:46.052+0000] {subprocess.py:93} INFO - [0m06:21:46
+[2026-05-28T06:21:46.052+0000] {subprocess.py:93} INFO - [0m06:21:46  Done. PASS=0 WARN=0 ERROR=5 SKIP=4 TOTAL=9
+[2026-05-28T06:21:46.681+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-05-28T06:21:46.691+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-05-28T06:21:46.693+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=cms_healthcare_pipeline, task_id=dbt_run, execution_date=20260527T053431, start_date=20260528T062143, end_date=20260528T062146
+[2026-05-28T06:21:46.704+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 86 for task dbt_run (Bash command failed. The command returned a non-zero exit code 1.; 1381)
+[2026-05-28T06:21:46.729+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-28T06:21:46.742+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

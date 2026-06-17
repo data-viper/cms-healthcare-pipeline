@@ -1,0 +1,18 @@
+[2026-05-27T08:39:14.823+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_timely_care manual__2026-05-27T05:34:31.776209+00:00 [queued]>
+[2026-05-27T08:39:14.828+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_timely_care manual__2026-05-27T05:34:31.776209+00:00 [queued]>
+[2026-05-27T08:39:14.829+0000] {taskinstance.py:2170} INFO - Starting attempt 10 of 12
+[2026-05-27T08:39:14.836+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): validate_timely_care> on 2026-05-27 05:34:31.776209+00:00
+[2026-05-27T08:39:14.841+0000] {standard_task_runner.py:60} INFO - Started process 2666 to run task
+[2026-05-27T08:39:14.844+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'validate_timely_care', 'manual__2026-05-27T05:34:31.776209+00:00', '--job-id', '63', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmppdipkryd']
+[2026-05-27T08:39:14.846+0000] {standard_task_runner.py:88} INFO - Job 63: Subtask validate_timely_care
+[2026-05-27T08:39:14.894+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.validate_timely_care manual__2026-05-27T05:34:31.776209+00:00 [running]> on host d12e61fde2a8
+[2026-05-27T08:39:15.079+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='validate_timely_care' AIRFLOW_CTX_EXECUTION_DATE='2026-05-27T05:34:31.776209+00:00' AIRFLOW_CTX_TRY_NUMBER='10' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-27T05:34:31.776209+00:00'
+[2026-05-27T08:39:15.079+0000] {cms_ingestion_dag.py:121} INFO - Validating: Timely and Effective Care
+[2026-05-27T08:39:15.440+0000] {logging_mixin.py:188} WARNING - /opt/***/dags/cms_ingestion_dag.py:126 DtypeWarning: Columns (0) have mixed types. Specify dtype option on import or set low_memory=False.
+[2026-05-27T08:39:15.513+0000] {cms_ingestion_dag.py:140} INFO -   Rows: 138,173
+[2026-05-27T08:39:15.514+0000] {cms_ingestion_dag.py:146} INFO -   Required columns: ✅
+[2026-05-27T08:39:15.517+0000] {cms_ingestion_dag.py:153} INFO -   Validation passed ✅
+[2026-05-27T08:39:15.520+0000] {python.py:201} INFO - Done. Returned value was: None
+[2026-05-27T08:39:15.528+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=cms_healthcare_pipeline, task_id=validate_timely_care, execution_date=20260527T053431, start_date=20260527T083914, end_date=20260527T083915
+[2026-05-27T08:39:15.579+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-05-27T08:39:15.597+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

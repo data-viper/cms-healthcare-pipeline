@@ -1,0 +1,143 @@
+[2026-06-17T03:15:29.975+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.download_spending manual__2026-06-17T03:15:29.362704+00:00 [queued]>
+[2026-06-17T03:15:29.982+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.download_spending manual__2026-06-17T03:15:29.362704+00:00 [queued]>
+[2026-06-17T03:15:29.983+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-06-17T03:15:29.991+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): download_spending> on 2026-06-17 03:15:29.362704+00:00
+[2026-06-17T03:15:29.997+0000] {standard_task_runner.py:60} INFO - Started process 437 to run task
+[2026-06-17T03:15:30.000+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'download_spending', 'manual__2026-06-17T03:15:29.362704+00:00', '--job-id', '114', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmp_tlf82ve']
+[2026-06-17T03:15:30.002+0000] {standard_task_runner.py:88} INFO - Job 114: Subtask download_spending
+[2026-06-17T03:15:30.052+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.download_spending manual__2026-06-17T03:15:29.362704+00:00 [running]> on host a73449f813f0
+[2026-06-17T03:15:30.115+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='download_spending' AIRFLOW_CTX_EXECUTION_DATE='2026-06-17T03:15:29.362704+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-17T03:15:29.362704+00:00'
+[2026-06-17T03:15:30.117+0000] {cms_ingestion_dag.py:76} INFO - Downloading: Medicare Hospital Spending Per Patient
+[2026-06-17T03:15:30.466+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 500 / 63,646 rows
+[2026-06-17T03:15:30.668+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 1,000 / 63,646 rows
+[2026-06-17T03:15:30.828+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 1,500 / 63,646 rows
+[2026-06-17T03:15:30.967+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 2,000 / 63,646 rows
+[2026-06-17T03:15:31.129+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 2,500 / 63,646 rows
+[2026-06-17T03:15:31.327+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 3,000 / 63,646 rows
+[2026-06-17T03:15:31.501+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 3,500 / 63,646 rows
+[2026-06-17T03:15:31.837+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 4,000 / 63,646 rows
+[2026-06-17T03:15:32.041+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 4,500 / 63,646 rows
+[2026-06-17T03:15:32.168+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 5,000 / 63,646 rows
+[2026-06-17T03:15:32.360+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 5,500 / 63,646 rows
+[2026-06-17T03:15:32.567+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 6,000 / 63,646 rows
+[2026-06-17T03:15:32.804+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 6,500 / 63,646 rows
+[2026-06-17T03:15:32.940+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 7,000 / 63,646 rows
+[2026-06-17T03:15:33.180+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 7,500 / 63,646 rows
+[2026-06-17T03:15:33.449+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 8,000 / 63,646 rows
+[2026-06-17T03:15:33.674+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 8,500 / 63,646 rows
+[2026-06-17T03:15:33.884+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 9,000 / 63,646 rows
+[2026-06-17T03:15:34.063+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 9,500 / 63,646 rows
+[2026-06-17T03:15:34.280+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 10,000 / 63,646 rows
+[2026-06-17T03:15:34.415+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 10,500 / 63,646 rows
+[2026-06-17T03:15:34.650+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 11,000 / 63,646 rows
+[2026-06-17T03:15:34.823+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 11,500 / 63,646 rows
+[2026-06-17T03:15:35.026+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 12,000 / 63,646 rows
+[2026-06-17T03:15:35.205+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 12,500 / 63,646 rows
+[2026-06-17T03:15:35.362+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 13,000 / 63,646 rows
+[2026-06-17T03:15:35.502+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 13,500 / 63,646 rows
+[2026-06-17T03:15:35.721+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 14,000 / 63,646 rows
+[2026-06-17T03:15:35.918+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 14,500 / 63,646 rows
+[2026-06-17T03:15:36.093+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 15,000 / 63,646 rows
+[2026-06-17T03:15:36.251+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 15,500 / 63,646 rows
+[2026-06-17T03:15:36.378+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 16,000 / 63,646 rows
+[2026-06-17T03:15:36.549+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 16,500 / 63,646 rows
+[2026-06-17T03:15:36.737+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 17,000 / 63,646 rows
+[2026-06-17T03:15:36.968+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 17,500 / 63,646 rows
+[2026-06-17T03:15:37.146+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 18,000 / 63,646 rows
+[2026-06-17T03:15:37.403+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 18,500 / 63,646 rows
+[2026-06-17T03:15:37.586+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 19,000 / 63,646 rows
+[2026-06-17T03:15:37.834+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 19,500 / 63,646 rows
+[2026-06-17T03:15:38.010+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 20,000 / 63,646 rows
+[2026-06-17T03:15:38.162+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 20,500 / 63,646 rows
+[2026-06-17T03:15:38.337+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 21,000 / 63,646 rows
+[2026-06-17T03:15:38.549+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 21,500 / 63,646 rows
+[2026-06-17T03:15:38.776+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 22,000 / 63,646 rows
+[2026-06-17T03:15:38.977+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 22,500 / 63,646 rows
+[2026-06-17T03:15:39.142+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 23,000 / 63,646 rows
+[2026-06-17T03:15:39.282+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 23,500 / 63,646 rows
+[2026-06-17T03:15:39.500+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 24,000 / 63,646 rows
+[2026-06-17T03:15:39.698+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 24,500 / 63,646 rows
+[2026-06-17T03:15:39.838+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 25,000 / 63,646 rows
+[2026-06-17T03:15:40.085+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 25,500 / 63,646 rows
+[2026-06-17T03:15:40.304+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 26,000 / 63,646 rows
+[2026-06-17T03:15:40.545+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 26,500 / 63,646 rows
+[2026-06-17T03:15:40.764+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 27,000 / 63,646 rows
+[2026-06-17T03:15:41.021+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 27,500 / 63,646 rows
+[2026-06-17T03:15:41.224+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 28,000 / 63,646 rows
+[2026-06-17T03:15:41.476+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 28,500 / 63,646 rows
+[2026-06-17T03:15:41.691+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 29,000 / 63,646 rows
+[2026-06-17T03:15:41.831+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 29,500 / 63,646 rows
+[2026-06-17T03:15:42.005+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 30,000 / 63,646 rows
+[2026-06-17T03:15:42.156+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 30,500 / 63,646 rows
+[2026-06-17T03:15:42.332+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 31,000 / 63,646 rows
+[2026-06-17T03:15:42.492+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 31,500 / 63,646 rows
+[2026-06-17T03:15:42.708+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 32,000 / 63,646 rows
+[2026-06-17T03:15:42.922+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 32,500 / 63,646 rows
+[2026-06-17T03:15:43.070+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 33,000 / 63,646 rows
+[2026-06-17T03:15:43.244+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 33,500 / 63,646 rows
+[2026-06-17T03:15:43.414+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 34,000 / 63,646 rows
+[2026-06-17T03:15:43.749+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 34,500 / 63,646 rows
+[2026-06-17T03:15:43.967+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 35,000 / 63,646 rows
+[2026-06-17T03:15:44.130+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 35,500 / 63,646 rows
+[2026-06-17T03:15:44.314+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 36,000 / 63,646 rows
+[2026-06-17T03:15:44.464+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 36,500 / 63,646 rows
+[2026-06-17T03:15:44.607+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 37,000 / 63,646 rows
+[2026-06-17T03:15:44.819+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 37,500 / 63,646 rows
+[2026-06-17T03:15:45.135+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 38,000 / 63,646 rows
+[2026-06-17T03:15:45.755+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 38,500 / 63,646 rows
+[2026-06-17T03:15:46.024+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 39,000 / 63,646 rows
+[2026-06-17T03:15:46.411+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 39,500 / 63,646 rows
+[2026-06-17T03:15:46.664+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 40,000 / 63,646 rows
+[2026-06-17T03:15:46.849+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 40,500 / 63,646 rows
+[2026-06-17T03:15:47.022+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 41,000 / 63,646 rows
+[2026-06-17T03:15:47.177+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 41,500 / 63,646 rows
+[2026-06-17T03:15:47.372+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 42,000 / 63,646 rows
+[2026-06-17T03:15:47.526+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 42,500 / 63,646 rows
+[2026-06-17T03:15:47.746+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 43,000 / 63,646 rows
+[2026-06-17T03:15:48.008+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 43,500 / 63,646 rows
+[2026-06-17T03:15:48.272+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 44,000 / 63,646 rows
+[2026-06-17T03:15:48.450+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 44,500 / 63,646 rows
+[2026-06-17T03:15:48.623+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 45,000 / 63,646 rows
+[2026-06-17T03:15:48.939+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 45,500 / 63,646 rows
+[2026-06-17T03:15:49.194+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 46,000 / 63,646 rows
+[2026-06-17T03:15:49.412+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 46,500 / 63,646 rows
+[2026-06-17T03:15:49.612+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 47,000 / 63,646 rows
+[2026-06-17T03:15:49.768+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 47,500 / 63,646 rows
+[2026-06-17T03:15:50.007+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 48,000 / 63,646 rows
+[2026-06-17T03:15:50.173+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 48,500 / 63,646 rows
+[2026-06-17T03:15:50.371+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 49,000 / 63,646 rows
+[2026-06-17T03:15:50.621+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 49,500 / 63,646 rows
+[2026-06-17T03:15:50.808+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 50,000 / 63,646 rows
+[2026-06-17T03:15:51.028+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 50,500 / 63,646 rows
+[2026-06-17T03:15:51.195+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 51,000 / 63,646 rows
+[2026-06-17T03:15:51.417+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 51,500 / 63,646 rows
+[2026-06-17T03:15:51.550+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 52,000 / 63,646 rows
+[2026-06-17T03:15:51.834+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 52,500 / 63,646 rows
+[2026-06-17T03:15:52.011+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 53,000 / 63,646 rows
+[2026-06-17T03:15:52.198+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 53,500 / 63,646 rows
+[2026-06-17T03:15:52.383+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 54,000 / 63,646 rows
+[2026-06-17T03:15:52.575+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 54,500 / 63,646 rows
+[2026-06-17T03:15:52.713+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 55,000 / 63,646 rows
+[2026-06-17T03:15:52.856+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 55,500 / 63,646 rows
+[2026-06-17T03:15:53.059+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 56,000 / 63,646 rows
+[2026-06-17T03:15:53.329+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 56,500 / 63,646 rows
+[2026-06-17T03:15:53.554+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 57,000 / 63,646 rows
+[2026-06-17T03:15:53.835+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 57,500 / 63,646 rows
+[2026-06-17T03:15:54.077+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 58,000 / 63,646 rows
+[2026-06-17T03:15:54.314+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 58,500 / 63,646 rows
+[2026-06-17T03:15:54.504+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 59,000 / 63,646 rows
+[2026-06-17T03:15:54.732+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 59,500 / 63,646 rows
+[2026-06-17T03:15:54.896+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 60,000 / 63,646 rows
+[2026-06-17T03:15:55.136+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 60,500 / 63,646 rows
+[2026-06-17T03:15:55.317+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 61,000 / 63,646 rows
+[2026-06-17T03:15:55.551+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 61,500 / 63,646 rows
+[2026-06-17T03:15:55.842+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 62,000 / 63,646 rows
+[2026-06-17T03:15:56.084+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 62,500 / 63,646 rows
+[2026-06-17T03:15:56.205+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 63,000 / 63,646 rows
+[2026-06-17T03:15:56.481+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 63,500 / 63,646 rows
+[2026-06-17T03:15:56.675+0000] {cms_ingestion_dag.py:100} INFO -   Fetched 63,646 / 63,646 rows
+[2026-06-17T03:15:57.107+0000] {cms_ingestion_dag.py:108} INFO -   Saved 63,646 rows → /opt/***/data/raw/spending.csv
+[2026-06-17T03:15:57.146+0000] {python.py:201} INFO - Done. Returned value was: {'dataset': 'spending', 'rows': 63646, 'path': '/opt/***/data/raw/spending.csv'}
+[2026-06-17T03:15:57.167+0000] {taskinstance.py:1138} INFO - Marking task as SUCCESS. dag_id=cms_healthcare_pipeline, task_id=download_spending, execution_date=20260617T031529, start_date=20260617T031529, end_date=20260617T031557
+[2026-06-17T03:15:57.198+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-06-17T03:15:57.215+0000] {taskinstance.py:3280} INFO - 1 downstream tasks scheduled from follow-on schedule check

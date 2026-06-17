@@ -1,0 +1,140 @@
+[2026-06-17T03:38:21.441+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.dbt_run manual__2026-06-17T03:16:02.388594+00:00 [queued]>
+[2026-06-17T03:38:21.446+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.dbt_run manual__2026-06-17T03:16:02.388594+00:00 [queued]>
+[2026-06-17T03:38:21.447+0000] {taskinstance.py:2170} INFO - Starting attempt 3 of 3
+[2026-06-17T03:38:21.455+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): dbt_run> on 2026-06-17 03:16:02.388594+00:00
+[2026-06-17T03:38:21.459+0000] {standard_task_runner.py:60} INFO - Started process 902 to run task
+[2026-06-17T03:38:21.461+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'dbt_run', 'manual__2026-06-17T03:16:02.388594+00:00', '--job-id', '142', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmp066w29u_']
+[2026-06-17T03:38:21.463+0000] {standard_task_runner.py:88} INFO - Job 142: Subtask dbt_run
+[2026-06-17T03:38:21.509+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.dbt_run manual__2026-06-17T03:16:02.388594+00:00 [running]> on host a73449f813f0
+[2026-06-17T03:38:21.559+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='dbt_run' AIRFLOW_CTX_EXECUTION_DATE='2026-06-17T03:16:02.388594+00:00' AIRFLOW_CTX_TRY_NUMBER='3' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-06-17T03:16:02.388594+00:00'
+[2026-06-17T03:38:21.688+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-06-17T03:38:21.689+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt && dbt run --profiles-dir . --project-dir . && dbt test --profiles-dir . --project-dir .']
+[2026-06-17T03:38:21.699+0000] {subprocess.py:86} INFO - Output:
+[2026-06-17T03:38:23.020+0000] {subprocess.py:93} INFO - [0m03:38:23  Running with dbt=1.8.7
+[2026-06-17T03:38:23.263+0000] {subprocess.py:93} INFO - [0m03:38:23  Registered adapter: postgres=1.8.2
+[2026-06-17T03:38:23.624+0000] {subprocess.py:93} INFO - [0m03:38:23  Found 9 models, 31 data tests, 423 macros
+[2026-06-17T03:38:23.626+0000] {subprocess.py:93} INFO - [0m03:38:23
+[2026-06-17T03:38:23.749+0000] {subprocess.py:93} INFO - [0m03:38:23  Concurrency: 4 threads (target='dev')
+[2026-06-17T03:38:23.749+0000] {subprocess.py:93} INFO - [0m03:38:23
+[2026-06-17T03:38:23.757+0000] {subprocess.py:93} INFO - [0m03:38:23  1 of 9 START sql view model public_staging.stg_hcahps .......................... [RUN]
+[2026-06-17T03:38:23.758+0000] {subprocess.py:93} INFO - [0m03:38:23  2 of 9 START sql view model public_staging.stg_hospitals ....................... [RUN]
+[2026-06-17T03:38:23.758+0000] {subprocess.py:93} INFO - [0m03:38:23  3 of 9 START sql view model public_staging.stg_readmissions .................... [RUN]
+[2026-06-17T03:38:23.759+0000] {subprocess.py:93} INFO - [0m03:38:23  4 of 9 START sql view model public_staging.stg_spending ........................ [RUN]
+[2026-06-17T03:38:23.954+0000] {subprocess.py:93} INFO - [0m03:38:23  2 of 9 OK created sql view model public_staging.stg_hospitals .................. [[32mCREATE VIEW[0m in 0.19s]
+[2026-06-17T03:38:23.957+0000] {subprocess.py:93} INFO - [0m03:38:23  4 of 9 OK created sql view model public_staging.stg_spending ................... [[32mCREATE VIEW[0m in 0.19s]
+[2026-06-17T03:38:23.957+0000] {subprocess.py:93} INFO - [0m03:38:23  3 of 9 OK created sql view model public_staging.stg_readmissions ............... [[32mCREATE VIEW[0m in 0.19s]
+[2026-06-17T03:38:23.960+0000] {subprocess.py:93} INFO - [0m03:38:23  5 of 9 START sql view model public_staging.stg_timely_care ..................... [RUN]
+[2026-06-17T03:38:23.963+0000] {subprocess.py:93} INFO - [0m03:38:23  6 of 9 START sql table model public_intermediate.dim_hospitals ................. [RUN]
+[2026-06-17T03:38:23.965+0000] {subprocess.py:93} INFO - [0m03:38:23  7 of 9 START sql table model public_intermediate.fct_readmissions .............. [RUN]
+[2026-06-17T03:38:23.971+0000] {subprocess.py:93} INFO - [0m03:38:23  1 of 9 OK created sql view model public_staging.stg_hcahps ..................... [[32mCREATE VIEW[0m in 0.21s]
+[2026-06-17T03:38:23.981+0000] {subprocess.py:93} INFO - [0m03:38:23  8 of 9 START sql table model public_intermediate.fct_patient_satisfaction ...... [RUN]
+[2026-06-17T03:38:24.056+0000] {subprocess.py:93} INFO - [0m03:38:24  5 of 9 OK created sql view model public_staging.stg_timely_care ................ [[32mCREATE VIEW[0m in 0.09s]
+[2026-06-17T03:38:24.076+0000] {subprocess.py:93} INFO - [0m03:38:24  6 of 9 OK created sql table model public_intermediate.dim_hospitals ............ [[32mSELECT 5432[0m in 0.11s]
+[2026-06-17T03:38:24.095+0000] {subprocess.py:93} INFO - [0m03:38:24  7 of 9 OK created sql table model public_intermediate.fct_readmissions ......... [[32mSELECT 3780[0m in 0.13s]
+[2026-06-17T03:38:24.413+0000] {subprocess.py:93} INFO - [0m03:38:24  8 of 9 OK created sql table model public_intermediate.fct_patient_satisfaction . [[32mSELECT 3176[0m in 0.43s]
+[2026-06-17T03:38:24.415+0000] {subprocess.py:93} INFO - [0m03:38:24  9 of 9 START sql table model public_marts.mart_hospital_scorecard .............. [RUN]
+[2026-06-17T03:38:24.746+0000] {subprocess.py:93} INFO - [0m03:38:24  9 of 9 OK created sql table model public_marts.mart_hospital_scorecard ......... [[32mSELECT 5432[0m in 0.33s]
+[2026-06-17T03:38:24.759+0000] {subprocess.py:93} INFO - [0m03:38:24
+[2026-06-17T03:38:24.759+0000] {subprocess.py:93} INFO - [0m03:38:24  Finished running 5 view models, 4 table models in 0 hours 0 minutes and 1.13 seconds (1.13s).
+[2026-06-17T03:38:24.803+0000] {subprocess.py:93} INFO - [0m03:38:24
+[2026-06-17T03:38:24.803+0000] {subprocess.py:93} INFO - [0m03:38:24  [32mCompleted successfully[0m
+[2026-06-17T03:38:24.804+0000] {subprocess.py:93} INFO - [0m03:38:24
+[2026-06-17T03:38:24.804+0000] {subprocess.py:93} INFO - [0m03:38:24  Done. PASS=9 WARN=0 ERROR=0 SKIP=0 TOTAL=9
+[2026-06-17T03:38:26.042+0000] {subprocess.py:93} INFO - [0m03:38:26  Running with dbt=1.8.7
+[2026-06-17T03:38:26.216+0000] {subprocess.py:93} INFO - [0m03:38:26  Registered adapter: postgres=1.8.2
+[2026-06-17T03:38:26.634+0000] {subprocess.py:93} INFO - [0m03:38:26  Found 9 models, 31 data tests, 423 macros
+[2026-06-17T03:38:26.636+0000] {subprocess.py:93} INFO - [0m03:38:26
+[2026-06-17T03:38:26.727+0000] {subprocess.py:93} INFO - [0m03:38:26  Concurrency: 4 threads (target='dev')
+[2026-06-17T03:38:26.727+0000] {subprocess.py:93} INFO - [0m03:38:26
+[2026-06-17T03:38:26.735+0000] {subprocess.py:93} INFO - [0m03:38:26  1 of 31 START test accepted_values_dim_hospitals_ownership_category__Government__Non_profit__For_profit__Other  [RUN]
+[2026-06-17T03:38:26.736+0000] {subprocess.py:93} INFO - [0m03:38:26  2 of 31 START test accepted_values_dim_hospitals_us_region__Northeast__Midwest__South__West__Other  [RUN]
+[2026-06-17T03:38:26.736+0000] {subprocess.py:93} INFO - [0m03:38:26  3 of 31 START test accepted_values_fct_patient_satisfaction_satisfaction_tier__Excellent__Good__Fair__Poor  [RUN]
+[2026-06-17T03:38:26.737+0000] {subprocess.py:93} INFO - [0m03:38:26  4 of 31 START test accepted_values_fct_readmissions_risk_tier__High_risk__Moderate_risk__Low_risk__Excellent  [RUN]
+[2026-06-17T03:38:26.868+0000] {subprocess.py:93} INFO - [0m03:38:26  1 of 31 PASS accepted_values_dim_hospitals_ownership_category__Government__Non_profit__For_profit__Other  [[32mPASS[0m in 0.13s]
+[2026-06-17T03:38:26.871+0000] {subprocess.py:93} INFO - [0m03:38:26  3 of 31 PASS accepted_values_fct_patient_satisfaction_satisfaction_tier__Excellent__Good__Fair__Poor  [[32mPASS[0m in 0.13s]
+[2026-06-17T03:38:26.874+0000] {subprocess.py:93} INFO - [0m03:38:26  5 of 31 START test accepted_values_mart_hospital_scorecard_performance_tier__Top_performer__Above_average__Below_average__Needs_improvement  [RUN]
+[2026-06-17T03:38:26.875+0000] {subprocess.py:93} INFO - [0m03:38:26  4 of 31 PASS accepted_values_fct_readmissions_risk_tier__High_risk__Moderate_risk__Low_risk__Excellent  [[32mPASS[0m in 0.14s]
+[2026-06-17T03:38:26.877+0000] {subprocess.py:93} INFO - [0m03:38:26  2 of 31 ERROR accepted_values_dim_hospitals_us_region__Northeast__Midwest__South__West__Other  [[31mERROR[0m in 0.14s]
+[2026-06-17T03:38:26.878+0000] {subprocess.py:93} INFO - [0m03:38:26  6 of 31 START test not_null_dim_hospitals_facility_id .......................... [RUN]
+[2026-06-17T03:38:26.887+0000] {subprocess.py:93} INFO - [0m03:38:26  7 of 31 START test not_null_dim_hospitals_ownership_category ................... [RUN]
+[2026-06-17T03:38:26.888+0000] {subprocess.py:93} INFO - [0m03:38:26  8 of 31 START test not_null_dim_hospitals_state ................................ [RUN]
+[2026-06-17T03:38:26.936+0000] {subprocess.py:93} INFO - [0m03:38:26  6 of 31 PASS not_null_dim_hospitals_facility_id ................................ [[32mPASS[0m in 0.06s]
+[2026-06-17T03:38:26.940+0000] {subprocess.py:93} INFO - [0m03:38:26  8 of 31 PASS not_null_dim_hospitals_state ...................................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:26.943+0000] {subprocess.py:93} INFO - [0m03:38:26  7 of 31 PASS not_null_dim_hospitals_ownership_category ......................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:26.943+0000] {subprocess.py:93} INFO - [0m03:38:26  5 of 31 PASS accepted_values_mart_hospital_scorecard_performance_tier__Top_performer__Above_average__Below_average__Needs_improvement  [[32mPASS[0m in 0.07s]
+[2026-06-17T03:38:26.944+0000] {subprocess.py:93} INFO - [0m03:38:26  9 of 31 START test not_null_dim_hospitals_us_region ............................ [RUN]
+[2026-06-17T03:38:26.947+0000] {subprocess.py:93} INFO - [0m03:38:26  10 of 31 START test not_null_fct_patient_satisfaction_avg_satisfaction_rating .. [RUN]
+[2026-06-17T03:38:26.949+0000] {subprocess.py:93} INFO - [0m03:38:26  11 of 31 START test not_null_fct_patient_satisfaction_facility_id .............. [RUN]
+[2026-06-17T03:38:26.950+0000] {subprocess.py:93} INFO - [0m03:38:26  12 of 31 START test not_null_fct_patient_satisfaction_satisfaction_tier ........ [RUN]
+[2026-06-17T03:38:26.995+0000] {subprocess.py:93} INFO - [0m03:38:26  9 of 31 ERROR not_null_dim_hospitals_us_region ................................. [[31mERROR[0m in 0.05s]
+[2026-06-17T03:38:27.002+0000] {subprocess.py:93} INFO - [0m03:38:27  10 of 31 PASS not_null_fct_patient_satisfaction_avg_satisfaction_rating ........ [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.003+0000] {subprocess.py:93} INFO - [0m03:38:27  13 of 31 START test not_null_fct_readmissions_avg_readmission_rate ............. [RUN]
+[2026-06-17T03:38:27.003+0000] {subprocess.py:93} INFO - [0m03:38:27  12 of 31 PASS not_null_fct_patient_satisfaction_satisfaction_tier .............. [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.005+0000] {subprocess.py:93} INFO - [0m03:38:27  11 of 31 PASS not_null_fct_patient_satisfaction_facility_id .................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.009+0000] {subprocess.py:93} INFO - [0m03:38:27  14 of 31 START test not_null_fct_readmissions_facility_id ...................... [RUN]
+[2026-06-17T03:38:27.013+0000] {subprocess.py:93} INFO - [0m03:38:27  15 of 31 START test not_null_fct_readmissions_risk_score ....................... [RUN]
+[2026-06-17T03:38:27.014+0000] {subprocess.py:93} INFO - [0m03:38:27  16 of 31 START test not_null_fct_readmissions_risk_tier ........................ [RUN]
+[2026-06-17T03:38:27.057+0000] {subprocess.py:93} INFO - [0m03:38:27  13 of 31 PASS not_null_fct_readmissions_avg_readmission_rate ................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.061+0000] {subprocess.py:93} INFO - [0m03:38:27  14 of 31 PASS not_null_fct_readmissions_facility_id ............................ [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.062+0000] {subprocess.py:93} INFO - [0m03:38:27  16 of 31 PASS not_null_fct_readmissions_risk_tier .............................. [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.064+0000] {subprocess.py:93} INFO - [0m03:38:27  15 of 31 PASS not_null_fct_readmissions_risk_score ............................. [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.064+0000] {subprocess.py:93} INFO - [0m03:38:27  17 of 31 START test not_null_mart_hospital_scorecard_cms_penalty_risk .......... [RUN]
+[2026-06-17T03:38:27.067+0000] {subprocess.py:93} INFO - [0m03:38:27  18 of 31 START test not_null_mart_hospital_scorecard_facility_id ............... [RUN]
+[2026-06-17T03:38:27.069+0000] {subprocess.py:93} INFO - [0m03:38:27  19 of 31 START test not_null_mart_hospital_scorecard_performance_tier .......... [RUN]
+[2026-06-17T03:38:27.070+0000] {subprocess.py:93} INFO - [0m03:38:27  20 of 31 START test not_null_stg_hcahps_facility_id ............................ [RUN]
+[2026-06-17T03:38:27.118+0000] {subprocess.py:93} INFO - [0m03:38:27  18 of 31 PASS not_null_mart_hospital_scorecard_facility_id ..................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.120+0000] {subprocess.py:93} INFO - [0m03:38:27  19 of 31 PASS not_null_mart_hospital_scorecard_performance_tier ................ [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.121+0000] {subprocess.py:93} INFO - [0m03:38:27  17 of 31 PASS not_null_mart_hospital_scorecard_cms_penalty_risk ................ [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.123+0000] {subprocess.py:93} INFO - [0m03:38:27  21 of 31 START test not_null_stg_hospitals_facility_id ......................... [RUN]
+[2026-06-17T03:38:27.126+0000] {subprocess.py:93} INFO - [0m03:38:27  22 of 31 START test not_null_stg_hospitals_state ............................... [RUN]
+[2026-06-17T03:38:27.128+0000] {subprocess.py:93} INFO - [0m03:38:27  23 of 31 START test not_null_stg_readmissions_facility_id ...................... [RUN]
+[2026-06-17T03:38:27.148+0000] {subprocess.py:93} INFO - [0m03:38:27  20 of 31 PASS not_null_stg_hcahps_facility_id .................................. [[32mPASS[0m in 0.07s]
+[2026-06-17T03:38:27.154+0000] {subprocess.py:93} INFO - [0m03:38:27  24 of 31 START test not_null_stg_readmissions_measure_id ....................... [RUN]
+[2026-06-17T03:38:27.176+0000] {subprocess.py:93} INFO - [0m03:38:27  21 of 31 PASS not_null_stg_hospitals_facility_id ............................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.179+0000] {subprocess.py:93} INFO - [0m03:38:27  22 of 31 PASS not_null_stg_hospitals_state ..................................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.180+0000] {subprocess.py:93} INFO - [0m03:38:27  25 of 31 START test not_null_stg_spending_facility_id .......................... [RUN]
+[2026-06-17T03:38:27.184+0000] {subprocess.py:93} INFO - [0m03:38:27  26 of 31 START test not_null_stg_timely_care_facility_id ....................... [RUN]
+[2026-06-17T03:38:27.190+0000] {subprocess.py:93} INFO - [0m03:38:27  23 of 31 PASS not_null_stg_readmissions_facility_id ............................ [[32mPASS[0m in 0.06s]
+[2026-06-17T03:38:27.196+0000] {subprocess.py:93} INFO - [0m03:38:27  27 of 31 START test unique_dim_hospitals_facility_id ........................... [RUN]
+[2026-06-17T03:38:27.224+0000] {subprocess.py:93} INFO - [0m03:38:27  24 of 31 PASS not_null_stg_readmissions_measure_id ............................. [[32mPASS[0m in 0.07s]
+[2026-06-17T03:38:27.230+0000] {subprocess.py:93} INFO - [0m03:38:27  28 of 31 START test unique_fct_patient_satisfaction_facility_id ................ [RUN]
+[2026-06-17T03:38:27.238+0000] {subprocess.py:93} INFO - [0m03:38:27  27 of 31 PASS unique_dim_hospitals_facility_id ................................. [[32mPASS[0m in 0.04s]
+[2026-06-17T03:38:27.239+0000] {subprocess.py:93} INFO - [0m03:38:27  29 of 31 START test unique_fct_readmissions_facility_id ........................ [RUN]
+[2026-06-17T03:38:27.249+0000] {subprocess.py:93} INFO - [0m03:38:27  25 of 31 PASS not_null_stg_spending_facility_id ................................ [[32mPASS[0m in 0.07s]
+[2026-06-17T03:38:27.251+0000] {subprocess.py:93} INFO - [0m03:38:27  30 of 31 START test unique_mart_hospital_scorecard_facility_id ................. [RUN]
+[2026-06-17T03:38:27.263+0000] {subprocess.py:93} INFO - [0m03:38:27  26 of 31 PASS not_null_stg_timely_care_facility_id ............................. [[32mPASS[0m in 0.07s]
+[2026-06-17T03:38:27.267+0000] {subprocess.py:93} INFO - [0m03:38:27  31 of 31 START test unique_stg_hospitals_facility_id ........................... [RUN]
+[2026-06-17T03:38:27.281+0000] {subprocess.py:93} INFO - [0m03:38:27  28 of 31 PASS unique_fct_patient_satisfaction_facility_id ...................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.291+0000] {subprocess.py:93} INFO - [0m03:38:27  29 of 31 PASS unique_fct_readmissions_facility_id .............................. [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.297+0000] {subprocess.py:93} INFO - [0m03:38:27  30 of 31 PASS unique_mart_hospital_scorecard_facility_id ....................... [[32mPASS[0m in 0.05s]
+[2026-06-17T03:38:27.309+0000] {subprocess.py:93} INFO - [0m03:38:27  31 of 31 PASS unique_stg_hospitals_facility_id ................................. [[32mPASS[0m in 0.04s]
+[2026-06-17T03:38:27.321+0000] {subprocess.py:93} INFO - [0m03:38:27
+[2026-06-17T03:38:27.321+0000] {subprocess.py:93} INFO - [0m03:38:27  Finished running 31 data tests in 0 hours 0 minutes and 0.68 seconds (0.68s).
+[2026-06-17T03:38:27.372+0000] {subprocess.py:93} INFO - [0m03:38:27
+[2026-06-17T03:38:27.373+0000] {subprocess.py:93} INFO - [0m03:38:27  [31mCompleted with 2 errors and 0 warnings:[0m
+[2026-06-17T03:38:27.373+0000] {subprocess.py:93} INFO - [0m03:38:27
+[2026-06-17T03:38:27.374+0000] {subprocess.py:93} INFO - [0m03:38:27    Database Error in test accepted_values_dim_hospitals_us_region__Northeast__Midwest__South__West__Other (models/intermediate/schema.yml)
+[2026-06-17T03:38:27.374+0000] {subprocess.py:93} INFO -   column "us_region" does not exist
+[2026-06-17T03:38:27.375+0000] {subprocess.py:93} INFO -   LINE 14:         us_region as value_field,
+[2026-06-17T03:38:27.375+0000] {subprocess.py:93} INFO -                    ^
+[2026-06-17T03:38:27.375+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/intermediate/schema.yml/accepted_values_dim_hospitals_2d172bb6a28a4a2f5487ffed6fb016d3.sql
+[2026-06-17T03:38:27.375+0000] {subprocess.py:93} INFO - [0m03:38:27
+[2026-06-17T03:38:27.376+0000] {subprocess.py:93} INFO - [0m03:38:27    Database Error in test not_null_dim_hospitals_us_region (models/intermediate/schema.yml)
+[2026-06-17T03:38:27.376+0000] {subprocess.py:93} INFO -   column "us_region" does not exist
+[2026-06-17T03:38:27.376+0000] {subprocess.py:93} INFO -   LINE 13: select us_region
+[2026-06-17T03:38:27.376+0000] {subprocess.py:93} INFO -                   ^
+[2026-06-17T03:38:27.377+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/intermediate/schema.yml/not_null_dim_hospitals_us_region.sql
+[2026-06-17T03:38:27.377+0000] {subprocess.py:93} INFO - [0m03:38:27
+[2026-06-17T03:38:27.377+0000] {subprocess.py:93} INFO - [0m03:38:27  Done. PASS=29 WARN=0 ERROR=2 SKIP=0 TOTAL=31
+[2026-06-17T03:38:27.706+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-06-17T03:38:27.716+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-06-17T03:38:27.718+0000] {taskinstance.py:1138} INFO - Marking task as FAILED. dag_id=cms_healthcare_pipeline, task_id=dbt_run, execution_date=20260617T031602, start_date=20260617T033821, end_date=20260617T033827
+[2026-06-17T03:38:27.726+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 142 for task dbt_run (Bash command failed. The command returned a non-zero exit code 1.; 902)
+[2026-06-17T03:38:27.762+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-06-17T03:38:27.773+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,27 @@
+[2026-05-27T08:23:47.647+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_timely_care manual__2026-05-27T05:34:31.776209+00:00 [queued]>
+[2026-05-27T08:23:47.653+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.validate_timely_care manual__2026-05-27T05:34:31.776209+00:00 [queued]>
+[2026-05-27T08:23:47.653+0000] {taskinstance.py:2170} INFO - Starting attempt 8 of 9
+[2026-05-27T08:23:47.661+0000] {taskinstance.py:2191} INFO - Executing <Task(PythonOperator): validate_timely_care> on 2026-05-27 05:34:31.776209+00:00
+[2026-05-27T08:23:47.665+0000] {standard_task_runner.py:60} INFO - Started process 2468 to run task
+[2026-05-27T08:23:47.668+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'validate_timely_care', 'manual__2026-05-27T05:34:31.776209+00:00', '--job-id', '61', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmpqsl13s3z']
+[2026-05-27T08:23:47.670+0000] {standard_task_runner.py:88} INFO - Job 61: Subtask validate_timely_care
+[2026-05-27T08:23:47.713+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.validate_timely_care manual__2026-05-27T05:34:31.776209+00:00 [running]> on host d12e61fde2a8
+[2026-05-27T08:23:47.899+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='validate_timely_care' AIRFLOW_CTX_EXECUTION_DATE='2026-05-27T05:34:31.776209+00:00' AIRFLOW_CTX_TRY_NUMBER='8' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-05-27T05:34:31.776209+00:00'
+[2026-05-27T08:23:47.900+0000] {cms_ingestion_dag.py:121} INFO - Validating: Timely and Effective Care
+[2026-05-27T08:23:48.205+0000] {logging_mixin.py:188} WARNING - /opt/***/dags/cms_ingestion_dag.py:126 DtypeWarning: Columns (0) have mixed types. Specify dtype option on import or set low_memory=False.
+[2026-05-27T08:23:48.264+0000] {cms_ingestion_dag.py:131} INFO -   Rows: 138,173
+[2026-05-27T08:23:48.264+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 199, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 216, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/dags/cms_ingestion_dag.py", line 136, in validate_dataset
+    raise ValueError(f"Missing required columns in {dataset_key}: {missing_cols}")
+ValueError: Missing required columns in timely_care: ['facility_id', 'measure_id']
+[2026-05-27T08:23:48.273+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=cms_healthcare_pipeline, task_id=validate_timely_care, execution_date=20260527T053431, start_date=20260527T082347, end_date=20260527T082348
+[2026-05-27T08:23:48.279+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 61 for task validate_timely_care (Missing required columns in timely_care: ['facility_id', 'measure_id']; 2468)
+[2026-05-27T08:23:48.322+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-05-27T08:23:48.338+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check

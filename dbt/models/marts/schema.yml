@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: mart_hospital_scorecard
+    description: >
+      Final hospital scorecard joining readmissions, patient satisfaction,
+      spending, and hospital info into one wide model.
+      Powers the Looker Studio portfolio dashboard.
+    columns:
+      - name: facility_id
+        description: "Primary key"
+        tests:
+          - unique
+          - not_null
+
+      - name: composite_score
+        description: >
+          Weighted composite performance score (0–100).
+          Readmission 50% + Satisfaction 30% + Spending 20%.
+
+      - name: performance_tier
+        description: "Top performer / Above average / Below average / Needs improvement"
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - 'Top performer'
+                - 'Above average'
+                - 'Below average'
+                - 'Needs improvement'
+
+      - name: cms_penalty_risk
+        description: "True if hospital is at risk of CMS readmission penalty"
+        tests:
+          - not_null
+
+      - name: estimated_penalty_pct
+        description: "Estimated CMS reimbursement penalty percentage (0, 1, 2, or 3)"
+
+      - name: national_rank_composite
+        description: "Hospital's national rank by composite score (1 = best)"
+
+      - name: state_rank_composite
+        description: "Hospital's rank within its state by composite score"

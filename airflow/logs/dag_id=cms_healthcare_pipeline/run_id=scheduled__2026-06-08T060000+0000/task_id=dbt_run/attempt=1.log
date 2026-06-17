@@ -1,0 +1,63 @@
+[2026-06-17T03:28:12.208+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.dbt_run scheduled__2026-06-08T06:00:00+00:00 [queued]>
+[2026-06-17T03:28:12.214+0000] {taskinstance.py:1956} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: cms_healthcare_pipeline.dbt_run scheduled__2026-06-08T06:00:00+00:00 [queued]>
+[2026-06-17T03:28:12.215+0000] {taskinstance.py:2170} INFO - Starting attempt 1 of 3
+[2026-06-17T03:28:12.224+0000] {taskinstance.py:2191} INFO - Executing <Task(BashOperator): dbt_run> on 2026-06-08 06:00:00+00:00
+[2026-06-17T03:28:12.229+0000] {standard_task_runner.py:60} INFO - Started process 653 to run task
+[2026-06-17T03:28:12.231+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'cms_healthcare_pipeline', 'dbt_run', 'scheduled__2026-06-08T06:00:00+00:00', '--job-id', '137', '--raw', '--subdir', 'DAGS_FOLDER/cms_ingestion_dag.py', '--cfg-path', '/tmp/tmpeq_59vpp']
+[2026-06-17T03:28:12.233+0000] {standard_task_runner.py:88} INFO - Job 137: Subtask dbt_run
+[2026-06-17T03:28:12.278+0000] {task_command.py:423} INFO - Running <TaskInstance: cms_healthcare_pipeline.dbt_run scheduled__2026-06-08T06:00:00+00:00 [running]> on host a73449f813f0
+[2026-06-17T03:28:12.459+0000] {taskinstance.py:2480} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='portfolio' AIRFLOW_CTX_DAG_ID='cms_healthcare_pipeline' AIRFLOW_CTX_TASK_ID='dbt_run' AIRFLOW_CTX_EXECUTION_DATE='2026-06-08T06:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-06-08T06:00:00+00:00'
+[2026-06-17T03:28:12.460+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-06-17T03:28:12.461+0000] {subprocess.py:75} INFO - Running command: ['/usr/bin/bash', '-c', 'cd /opt/***/dbt && dbt run --profiles-dir . --project-dir . && dbt test --profiles-dir . --project-dir .']
+[2026-06-17T03:28:12.471+0000] {subprocess.py:86} INFO - Output:
+[2026-06-17T03:28:13.975+0000] {subprocess.py:93} INFO - [0m03:28:13  Running with dbt=1.8.7
+[2026-06-17T03:28:14.257+0000] {subprocess.py:93} INFO - [0m03:28:14  Registered adapter: postgres=1.8.2
+[2026-06-17T03:28:14.726+0000] {subprocess.py:93} INFO - [0m03:28:14  Found 9 models, 31 data tests, 423 macros
+[2026-06-17T03:28:14.728+0000] {subprocess.py:93} INFO - [0m03:28:14
+[2026-06-17T03:28:14.903+0000] {subprocess.py:93} INFO - [0m03:28:14  Concurrency: 4 threads (target='dev')
+[2026-06-17T03:28:14.903+0000] {subprocess.py:93} INFO - [0m03:28:14
+[2026-06-17T03:28:14.913+0000] {subprocess.py:93} INFO - [0m03:28:14  1 of 9 START sql view model public_staging.stg_hcahps .......................... [RUN]
+[2026-06-17T03:28:14.914+0000] {subprocess.py:93} INFO - [0m03:28:14  2 of 9 START sql view model public_staging.stg_hospitals ....................... [RUN]
+[2026-06-17T03:28:14.915+0000] {subprocess.py:93} INFO - [0m03:28:14  3 of 9 START sql view model public_staging.stg_readmissions .................... [RUN]
+[2026-06-17T03:28:14.915+0000] {subprocess.py:93} INFO - [0m03:28:14  4 of 9 START sql view model public_staging.stg_spending ........................ [RUN]
+[2026-06-17T03:28:15.104+0000] {subprocess.py:93} INFO - [0m03:28:15  1 of 9 OK created sql view model public_staging.stg_hcahps ..................... [[32mCREATE VIEW[0m in 0.19s]
+[2026-06-17T03:28:15.110+0000] {subprocess.py:93} INFO - [0m03:28:15  5 of 9 START sql view model public_staging.stg_timely_care ..................... [RUN]
+[2026-06-17T03:28:15.144+0000] {subprocess.py:93} INFO - [0m03:28:15  4 of 9 ERROR creating sql view model public_staging.stg_spending ............... [[31mERROR[0m in 0.22s]
+[2026-06-17T03:28:15.146+0000] {subprocess.py:93} INFO - [0m03:28:15  3 of 9 ERROR creating sql view model public_staging.stg_readmissions ........... [[31mERROR[0m in 0.23s]
+[2026-06-17T03:28:15.148+0000] {subprocess.py:93} INFO - [0m03:28:15  2 of 9 ERROR creating sql view model public_staging.stg_hospitals .............. [[31mERROR[0m in 0.23s]
+[2026-06-17T03:28:15.151+0000] {subprocess.py:93} INFO - [0m03:28:15  6 of 9 START sql table model public_intermediate.fct_patient_satisfaction ...... [RUN]
+[2026-06-17T03:28:15.153+0000] {subprocess.py:93} INFO - [0m03:28:15  7 of 9 SKIP relation public_intermediate.fct_readmissions ...................... [[33mSKIP[0m]
+[2026-06-17T03:28:15.154+0000] {subprocess.py:93} INFO - [0m03:28:15  8 of 9 SKIP relation public_intermediate.dim_hospitals ......................... [[33mSKIP[0m]
+[2026-06-17T03:28:15.205+0000] {subprocess.py:93} INFO - [0m03:28:15  5 of 9 OK created sql view model public_staging.stg_timely_care ................ [[32mCREATE VIEW[0m in 0.09s]
+[2026-06-17T03:28:15.461+0000] {subprocess.py:93} INFO - [0m03:28:15  6 of 9 OK created sql table model public_intermediate.fct_patient_satisfaction . [[32mSELECT 3176[0m in 0.31s]
+[2026-06-17T03:28:15.463+0000] {subprocess.py:93} INFO - [0m03:28:15  9 of 9 SKIP relation public_marts.mart_hospital_scorecard ...................... [[33mSKIP[0m]
+[2026-06-17T03:28:15.474+0000] {subprocess.py:93} INFO - [0m03:28:15
+[2026-06-17T03:28:15.475+0000] {subprocess.py:93} INFO - [0m03:28:15  Finished running 5 view models, 4 table models in 0 hours 0 minutes and 0.75 seconds (0.75s).
+[2026-06-17T03:28:15.518+0000] {subprocess.py:93} INFO - [0m03:28:15
+[2026-06-17T03:28:15.518+0000] {subprocess.py:93} INFO - [0m03:28:15  [31mCompleted with 3 errors and 0 warnings:[0m
+[2026-06-17T03:28:15.519+0000] {subprocess.py:93} INFO - [0m03:28:15
+[2026-06-17T03:28:15.519+0000] {subprocess.py:93} INFO - [0m03:28:15    Database Error in model stg_spending (models/staging/stg_spending.sql)
+[2026-06-17T03:28:15.520+0000] {subprocess.py:93} INFO -   relation "stg_spending" already exists
+[2026-06-17T03:28:15.520+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_spending.sql
+[2026-06-17T03:28:15.520+0000] {subprocess.py:93} INFO - [0m03:28:15
+[2026-06-17T03:28:15.520+0000] {subprocess.py:93} INFO - [0m03:28:15    Database Error in model stg_readmissions (models/staging/stg_readmissions.sql)
+[2026-06-17T03:28:15.521+0000] {subprocess.py:93} INFO -   relation "stg_readmissions" already exists
+[2026-06-17T03:28:15.521+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_readmissions.sql
+[2026-06-17T03:28:15.521+0000] {subprocess.py:93} INFO - [0m03:28:15
+[2026-06-17T03:28:15.521+0000] {subprocess.py:93} INFO - [0m03:28:15    Database Error in model stg_hospitals (models/staging/stg_hospitals.sql)
+[2026-06-17T03:28:15.522+0000] {subprocess.py:93} INFO -   relation "stg_hospitals" already exists
+[2026-06-17T03:28:15.522+0000] {subprocess.py:93} INFO -   compiled code at target/run/cms_healthcare/models/staging/stg_hospitals.sql
+[2026-06-17T03:28:15.522+0000] {subprocess.py:93} INFO - [0m03:28:15
+[2026-06-17T03:28:15.522+0000] {subprocess.py:93} INFO - [0m03:28:15  Done. PASS=3 WARN=0 ERROR=3 SKIP=3 TOTAL=9
+[2026-06-17T03:28:15.947+0000] {subprocess.py:97} INFO - Command exited with return code 1
+[2026-06-17T03:28:15.957+0000] {taskinstance.py:2698} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 433, in _execute_task
+    result = execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/bash.py", line 212, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-06-17T03:28:15.959+0000] {taskinstance.py:1138} INFO - Marking task as UP_FOR_RETRY. dag_id=cms_healthcare_pipeline, task_id=dbt_run, execution_date=20260608T060000, start_date=20260617T032812, end_date=20260617T032815
+[2026-06-17T03:28:15.969+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 137 for task dbt_run (Bash command failed. The command returned a non-zero exit code 1.; 653)
+[2026-06-17T03:28:16.014+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-06-17T03:28:16.028+0000] {taskinstance.py:3280} INFO - 0 downstream tasks scheduled from follow-on schedule check
