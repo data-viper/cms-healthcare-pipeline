@@ -108,7 +108,7 @@ cd dbt && dbt docs generate && dbt docs serve
 
 ## Dashboard
 
-[View live Looker Studio dashboard →](#)  *(link here)*
+[View live Looker Studio dashboard →](#)  *(https://datastudio.google.com/s/u5BVT9Ab7xI)*
 
 ---
 
